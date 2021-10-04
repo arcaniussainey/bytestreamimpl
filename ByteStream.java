@@ -37,5 +37,19 @@ public class ByteStream {
 	public int getPosition(){return buf.position();}
 	public void setPosition(int ptr){buf.position(ptr);}
 
-	// could pass a flag to getWord for little endian? or just make another method.
+	public int getWord(boolean LH_first){
+		if (!LH_first){return getWord();}
+		if (remaining() < 2){throw new java.nio.BufferUnderflowException();}
+		int low = getByte();
+		int high = getByte();
+		return (high << 8) | low;
+	}
+
+	public long getDWord(boolean LH_first){
+		if (remaining() < 4){throw new java.nio.BufferUnderflowException();}
+		long a = getWord(LH_first);
+		long b = getWord(LH_first);
+		// can't shift an int by 32 to make it unsigned. Use a long from the start.
+		return LH_first ? (b << 16) | a : (a << 16) | b;
+	}
 }

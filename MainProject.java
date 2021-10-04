@@ -4,6 +4,8 @@ public class MainProject {
 		ByteStream stream = new ByteStream(data);
 		System.out.println(stream.getWord());
 		System.out.println(stream.getByte()); // should be 255, not -1
+		stream.setPosition(0);
+		System.out.println(Long.toHexString(stream.getDWord(true)));
 		stream.setPosition(2);
 		System.out.println(stream.getWord());
 	}
