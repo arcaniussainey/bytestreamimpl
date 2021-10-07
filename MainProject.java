@@ -8,5 +8,9 @@ public class MainProject {
 		System.out.println(Long.toHexString(stream.getDWord(true)));
 		stream.setPosition(2);
 		System.out.println(stream.getWord());
+		stream.setPosition(0);
+		ByteStream sub = stream.getStream(2);
+		System.out.println(sub.getWord());
+		System.out.println(stream.peekByte());
 	}
 }

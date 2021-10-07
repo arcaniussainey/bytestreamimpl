@@ -33,6 +33,16 @@ public class ByteStream {
 		return (high << 8) | low;
 	}
 
+	public int peekByte(){return buf.get(buf.position()) & 0xff;}
+
+	public ByteStream getStream(int len){
+		if (len < 0 || len > remaining()){throw new java.nio.BufferUnderflowException();}
+		byte[] data = new byte[len];
+		buf.get(data);
+		return new ByteStream(data);
+		// could make a slice instead if we want the two streams to refer to the same bytes
+	}
+
 	public int remaining(){return buf.remaining();}
 	public int getPosition(){return buf.position();}
 	public void setPosition(int ptr){buf.position(ptr);}
